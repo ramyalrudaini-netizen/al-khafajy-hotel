@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فندق الخفاجي - بغداد</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --deep: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --mid: #2A2A2A;
+    --cream: #F5EDD8;
+    --warm-white: #FAF6EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(201,168,76,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      linear-gradient(170deg, #0D0D0D 0%, #1A1208 50%, #0D0D0D 100%);
+    z-index: 0;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='1'%3E%3Cpath d='M30 0 L35 10 L45 10 L37 17 L40 27 L30 20 L20 27 L23 17 L15 10 L25 10Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .hotel-arabic-name {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--gold);
+    line-height: 1.1;
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+    letter-spacing: 0.02em;
+  }
+
+  .hotel-tagline {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(245,237,216,0.6);
+    margin-top: 0.5rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .divider-ornament {
+    margin: 1.5rem auto;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold-dark);
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark));
+  }
+  .divider-ornament::after {
+    background: linear-gradient(90deg, var(--gold-dark), transparent);
+  }
+  .divider-ornament span { font-size: 1.1rem; color: var(--gold); }
+
+  .hero-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+  }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+  .rating-num { color: var(--gold-light); font-weight: 700; }
+  .rating-count { color: rgba(245,237,216,0.5); font-size: 0.8rem; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: rgba(245,237,216,0.4); font-size: 0.75rem; letter-spacing: 0.2em;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint::after {
+    content: '↓'; font-size: 1.2rem; color: var(--gold-dark);
+  }
+
+  /* SECTION */
+  section { padding: 5rem 1.5rem; }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 2;
+    color: rgba(245,237,216,0.75);
+    font-weight: 300;
+  }
+
+  /* AMENITIES */
+  .amenities-section {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .amenity-card {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .amenity-card:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-3px);
+  }
+  .amenity-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .amenity-name { font-size: 0.85rem; color: var(--cream); }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .review-card {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.3); }
+  .review-card::before {
+    content: '"';
+    font-family: 'Amiri', serif;
+    font-size: 4rem;
+    color: var(--gold-dark);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.5rem; right: 1.2rem;
+    line-height: 1;
+  }
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(245,237,216,0.7);
+    margin-bottom: 1rem;
+  }
+  .review-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; }
+
+  /* LOCATION */
+  .location-section { background: var(--charcoal); }
+
+  .location-card {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .location-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .location-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .location-info { flex: 1; }
+  .location-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold-dark); margin-bottom: 0.2rem; }
+  .location-value { font-size: 0.95rem; color: var(--cream); }
+
+  /* CTA */
+  .cta-section { text-align: center; }
+
+  .cta-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 24px;
+    padding: 3.5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .price-tag {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .price-note { font-size: 0.8rem; color: rgba(245,237,216,0.4); margin-bottom: 2rem; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border-radius: 100px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #0D0D0D;
+    font-weight: 700;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    margin-right: 1rem;
+  }
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(245,237,216,0.4); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,237,216,0.2); }
+
+  /* NEIGHBORHOOD BADGE */
+  .neighborhood-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 100px;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  /* OPEN 24H pill */
+  .open-badge {
+    display: inline-block;
+    background: rgba(0, 180, 80, 0.12);
+    border: 1px solid rgba(0,180,80,0.3);
+    color: #5CDB95;
+    border-radius: 100px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="neighborhood-badge">📍 الكاظمية، بغداد</div>
+    <h1 class="hotel-arabic-name">فندق الخفاجي</h1>
+    <p class="hotel-tagline">Al Khafajy Hotel · Baghdad</p>
+    <div class="divider-ornament"><span>✦</span></div>
+    <div class="hero-rating">
+      <span class="stars">★★★★</span>
+      <span class="rating-num">3.9</span>
+      <span class="rating-count">/ 1,889 تقييم</span>
+    </div>
+  </div>
+  <div class="scroll-hint">اكتشف المزيد</div>
+</header>
+
+<!-- ABOUT -->
+<section>
+  <div class="container fade-in">
+    <p class="section-label">نبذة عن الفندق</p>
+    <h2 class="section-title">ضيافة في قلب بغداد</h2>
+    <p class="section-body">
+      يقع فندق الخفاجي في حي الكاظمية العريق، على بُعد خطوات من مرقد الإمامين الكاظمين (ع). يوفر الفندق تجربة إقامة مريحة مع موقع استراتيجي مميز، وطاقم عمل ودود على مدار الساعة. يضم الفندق مطعمًا في الطابق التاسع يُطل على بغداد، ويقدم إفطارًا مجانيًا مع كل حجز.
+    </p>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section">
+  <div class="container fade-in">
+    <p class="section-label">المرافق والخدمات</p>
+    <h2 class="section-title">كل ما تحتاجه في مكان واحد</h2>
+    <div class="amenities-grid">
+      <div class="amenity-card"><span class="amenity-icon">🌐</span><span class="amenity-name">واي فاي مجاني</span></div>
+      <div class="amenity-card"><span class="amenity-icon">🍳</span><span class="amenity-name">إفطار مجاني</span></div>
+      <div class="amenity-card"><span class="amenity-icon">🅿️</span><span class="amenity-name">مواقف مجانية</span></div>
+      <div class="amenity-card"><span class="amenity-icon">🏊</span><span class="amenity-name">مسبح</span></div>
+      <div class="amenity-card"><span class="amenity-icon">👕</span><span class="amenity-name">خدمة غسيل</span></div>
+      <div class="amenity-card"><span class="amenity-icon">👨‍👩‍👧</span><span class="amenity-name">مناسب للعائلات</span></div>
+      <div class="amenity-card"><span class="amenity-icon">🍽️</span><span class="amenity-name">مطعم داخلي</span></div>
+      <div class="amenity-card"><span class="amenity-icon">🌙</span><span class="amenity-name">مفتوح 24 ساعة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <div class="container fade-in">
+    <p class="section-label">آراء الضيوف</p>
+    <h2 class="section-title">ماذا قالوا عن تجربتهم</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p class="review-text">تجربة رائعة. كان الفندق في غاية اللطف. كل الموظفين ودودون ومتعاونون. الطعام كان لذيذاً أيضاً.</p>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">موقع ممتاز على بُعد 5 دقائق سيراً من الروضة الكاظمية. خدمة جيدة جداً والإفطار البوفيه مشمول في السعر.</p>
+        <div class="review-stars">★★★★☆</div>
+      </div>
+      <div class="review-card">
+        <p class="review-text">من أفضل الفنادق للإقامة في بغداد بالقرب من مرقد الإمام الكاظم. غرف نظيفة وواسعة، ومحلات تجارية قريبة.</p>
+        <div class="review-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section">
+  <div class="container fade-in">
+    <p class="section-label">الموقع والتواصل</p>
+    <h2 class="section-title">كيف تصل إلينا</h2>
+    <div class="location-card">
+      <div class="location-item">
+        <span class="location-icon">📍</span>
+        <div class="location-info">
+          <div class="location-label">العنوان</div>
+          <div class="location-value">شارع باب المراد، الكاظمية، بغداد، 10006</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="location-icon">📞</span>
+        <div class="location-info">
+          <div class="location-label">الهاتف</div>
+          <div class="location-value"><a href="tel:07823332249" style="color:var(--gold-light);text-decoration:none;">0782 333 2249</a></div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="location-icon">🕐</span>
+        <div class="location-info">
+          <div class="location-label">ساعات العمل</div>
+          <div class="location-value"><span class="open-badge">مفتوح</span> 24 ساعة، 7 أيام في الأسبوع</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="location-icon">🕌</span>
+        <div class="location-info">
+          <div class="location-label">أقرب معلم</div>
+          <div class="location-value">مرقد الإمامين الكاظمين — 5 دقائق سيراً</div>
+        </div>
+      </div>
+      <div class="location-item">
+        <span class="location-icon">📘</span>
+        <div class="location-info">
+          <div class="location-label">تواصل اجتماعي</div>
+          <div class="location-value"><a href="https://m.facebook.com/alkhafaji.hotel/" target="_blank" style="color:var(--gold-light);text-decoration:none;">m.facebook.com/alkhafaji.hotel</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container fade-in">
+    <div class="cta-box">
+      <p class="section-label" style="margin-bottom:0.75rem;">احجز الآن</p>
+      <h2 class="section-title" style="margin-bottom:0.5rem;">ابدأ إقامتك المميزة</h2>
+      <p class="section-body" style="font-size:0.9rem;margin-bottom:1.5rem;">
+        تواصل مع الفندق مباشرة للاستفسار عن الأسعار والتوفر
+      </p>
+      <div class="btn-row">
+        <a href="tel:07823332249" class="btn btn-outline">📞 اتصل بنا</a>
+        <a href="https://m.facebook.com/alkhafaji.hotel/" target="_blank" class="btn btn-gold">احجز عبر الفيسبوك</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">فندق الخفاجي ✦</div>
+  <div class="footer-links">
+    <a href="tel:07823332249">اتصل بنا</a>
+    <a href="https://m.facebook.com/alkhafaji.hotel/" target="_blank">فيسبوك</a>
+    <a href="https://maps.google.com/?q=Al+Khafajy+Hotel+Baghdad" target="_blank">خريطة</a>
+  </div>
+  <p class="footer-copy">© 2026 فندق الخفاجي — بغداد، العراق</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
